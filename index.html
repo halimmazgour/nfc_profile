@@ -161,12 +161,10 @@ END:VCARD`;
 
       const blob = new Blob([vcard], { type: "text/vcard" });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "contact.vcf";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      
+      // INSTEAD of creating a hidden <a> tag and clicking it, 
+      // we force the browser to open the raw data directly.
+      window.location.href = url;
     }
   </script>
 </body>
